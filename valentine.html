@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>14 Feb ... Happy Valentine my love.I love you baby so much💖</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #ff4d6d;
+    }
+
+    button {
+      padding: 12px 24px;
+      margin: 10px;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .yes {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background-color: #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Hello Aayusha ji ...my love 💘🥰💕🥹</h1>
+    <p>Will you be my Valentine my love 💘🌹....? </p>
+    <button class="yes" id="yesBtn" onclick="yes()">Yes 💖</button>
+    <button class="no" id="noBtn" onclick="no()">No 😢</button>
+  </div>
+
+  <script>
+    let yesSize = 1;
+    let noSize = 1;
+    let angerLevel = 0;
+
+    const angryMessages = [
+    "😐 Oh… you clicked No?",
+    "😠 Hey! That hurts!",
+    "😡 Why are you doing this?!",
+    "🤬 STOP clicking No!!",
+    "💔 Okay now you’re breaking my heart!",
+    "😤 JUST CLICK YES ALREADY!!!"
+  ];
+
+
+    function yes() {
+      alert("YAY!!Thank you sanu 💖 You just made me the happiest 😍ever today.");
+    }
+
+    function no() {
+    alert(angryMessages[Math.min(angerLevel, angryMessages.length - 1)]);
+    angerLevel++;
+
+    yesSize += 0.2;
+    noSize -= 0.15;
+        
+      document.getElementById("yesBtn").style.transform =
+        `scale(${yesSize})`;
+
+      if (noSize > 0.3) {
+        document.getElementById("noBtn").style.transform =
+          `scale(${noSize})`;
+         
+      } else {
+        document.getElementById("noBtn").style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+</html>
